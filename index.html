@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>notes4u — Class 10 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #2E6FEF;
+    --sky: #5B9BFF;
+    --sky-light: #EAF3FF;
+    --bubble: #FFFFFF;
+    --pink: #FF9AC8;
+    --pink-soft: #FFE1F0;
+    --ink: #1E3A5F;
+    --ink-soft: #5A7CA6;
+    --font-display: 'VT323', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    background: linear-gradient(180deg, var(--sky-light) 0%, #F7FBFF 100%);
+    color: var(--ink);
+    font-family: var(--font-display);
+    line-height: 1.55;
+    font-size: 20px; /* VT323 reads small, bump base size up */
+  }
+
+  a { color: inherit; }
+
+  /* ---------- NAV ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 18px 6vw;
+    background: var(--bubble);
+    position: sticky;
+    top:0;
+    z-index: 10;
+    border-bottom: 4px solid var(--sky-light);
+    box-shadow: 0 4px 18px rgba(91,155,255,0.15);
+  }
+  .brand{
+    font-size: 2.1rem;
+    color: var(--sky-deep);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing: 0.02em;
+  }
+  .brand span{ color: var(--pink); }
+  nav a{
+    margin-left: 22px;
+    text-decoration:none;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: background .2s, color .2s;
+  }
+  nav a:hover{ background: var(--sky-light); color: var(--sky-deep); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 8vh 6vw 7vh;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before{
+    content: "✦";
+    position:absolute;
+    top: 8%; right: 10%;
+    font-size: 2.5rem;
+    color: var(--pink-soft);
+  }
+  .hero::after{
+    content: "☁";
+    position:absolute;
+    bottom: 6%; left: 4%;
+    font-size: 3rem;
+    color: var(--sky-light);
+  }
+  .hero-text{ flex: 1 1 420px; }
+  .eyebrow{
+    display:inline-block;
+    background: var(--pink-soft);
+    color: #C6398F;
+    font-size: 1.15rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.6vw, 4rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--sky-deep);
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--pink);
+  }
+  .hero p{
+    color: var(--ink-soft);
+    font-size: 1.3rem;
+    max-width: 46ch;
+    margin-bottom: 30px;
+  }
+  .btn{
+    display:inline-block;
+    padding: 14px 30px;
+    background: var(--sky-deep);
+    color: #fff;
+    text-decoration:none;
+    border-radius: 999px;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 0 #1F4FB0, 0 10px 18px rgba(46,111,239,0.25);
+    transition: transform .12s ease;
+  }
+  .btn:hover{ transform: translateY(2px); box-shadow: 0 6px 0 #1F4FB0, 0 8px 14px rgba(46,111,239,0.25); }
+
+  .hero-card{
+    flex: 1 1 300px;
+    max-width: 360px;
+    background: var(--bubble);
+    border: 3px dashed var(--sky);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 10px 24px rgba(91,155,255,0.18);
+  }
+  .hero-card h3{ color: var(--sky-deep); font-size: 1.5rem; margin-bottom: 14px; }
+  .hero-card ol{ padding-left: 20px; color: var(--ink-soft); font-size: 1.2rem; }
+  .hero-card li{ margin-bottom: 10px; }
+  .hero-card strong{ color: var(--ink); }
+
+  /* ---------- CATALOG ---------- */
+  .catalog{
+    padding: 7vh 6vw;
+  }
+  .section-title{
+    text-align:center;
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 3.6vw, 2.6rem);
+    color: var(--sky-deep);
+  }
+  .section-sub{
+    text-align:center;
+    color: var(--ink-soft);
+    margin-bottom: 44px;
+    font-size: 1.2rem;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .card{
+    background: var(--bubble);
+    border: 3px solid var(--sky-light);
+    border-radius: 20px;
+    padding: 26px;
+    display:flex;
+    flex-direction:column;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 6px 14px rgba(91,155,255,0.08);
+  }
+  .card:hover{
+    border-color: var(--pink);
+    transform: translateY(-5px) rotate(-0.5deg);
+    box-shadow: 0 14px 24px rgba(255,154,200,0.25);
+  }
+  .card .tag{
+    display:inline-block;
+    font-size: 1.1rem;
+    color: var(--sky-deep);
+    background: var(--sky-light);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .card h4{ font-size: 1.6rem; margin-bottom: 8px; color: var(--ink); }
+  .card p.desc{
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    flex-grow:1;
+  }
+  .card .price-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top: auto;
+  }
+  .price{
+    font-size: 1.8rem;
+    color: var(--sky-deep);
+  }
+  .buy-btn{
+    padding: 10px 18px;
+    background: var(--pink);
+    color:#fff;
+    text-decoration:none;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 #E070AC;
+    transition: transform .12s ease;
+  }
+  .buy-btn:hover{ transform: translateY(2px); box-shadow: 0 2px 0 #E070AC; }
+
+  .coming-soon{
+    text-align:center;
+    margin-top: 32px;
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+    background: var(--sky-light);
+    border-radius: 14px;
+    padding: 14px;
+    max-width: 420px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{
+    padding: 7vh 6vw;
+    text-align:center;
+    background: var(--sky-light);
+  }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 26px;
+    max-width: 900px;
+    margin: 36px auto 0;
+  }
+  .step{
+    padding: 20px;
+    background: var(--bubble);
+    border-radius: 18px;
+  }
+  .step .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width: 42px; height:42px;
+    border-radius:50%;
+    background: var(--pink-soft);
+    color: #C6398F;
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+  }
+  .step h5{ margin-bottom: 8px; font-size:1.3rem; color: var(--sky-deep); }
+  .step p{ color: var(--ink-soft); font-size: 1.15rem; }
+
+  footer{
+    padding: 28px 6vw;
+    text-align:center;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+  }
+  footer span{ color: var(--pink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">notes4u <span>✿</span></div>
+  <nav>
+    <a href="#catalog">Browse notes</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">CBSE Class 10 · made by a student, for students ⋆</div>
+    <h1>Notes that make sense — not a <em>boring</em> textbook copy.</h1>
+    <p>Cute, clear, exam-ready notes for the chapters everyone struggles with. Pay a small amount on Cosmofeed, get the PDF instantly.</p>
+    <a class="btn" href="#catalog">Browse notes 🎀</a>
+  </div>
+  <div class="hero-card">
+    <h3>Why these notes ✨</h3>
+    <ol>
+      <li><strong>Simple language</strong> — explained like a friend would.</li>
+      <li><strong>Exam-focused</strong> — the important stuff, no filler.</li>
+      <li><strong>Instant delivery</strong> — pay once, download right away.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <h2 class="section-title">Pick your notes 💌</h2>
+  <p class="section-sub">CBSE syllabus only — prices kept low on purpose, good notes shouldn't cost pocket money for a month.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="tag">Science</div>
+      <h4>How Do Organisms Reproduce?</h4>
+      <p class="desc">Full chapter notes — reproduction types, diagrams, and likely board exam questions, explained simply.</p>
+      <div class="price-row">
+        <div class="price">₹29</div>
+        <a class="buy-btn" href="#" target="_blank">Buy now</a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="coming-soon">more chapters dropping soon — check back! 🌱</p>
+</section>
+
+<section class="how" id="how">
+  <h2 class="section-title">How buying works 🛍️</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h5>Pick a note</h5>
+      <p>Tap "Buy now" on the subject you want.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h5>Pay securely</h5>
+      <p>Cosmofeed handles the payment — UPI, card, whatever's easiest.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h5>Get your PDF</h5>
+      <p>Download link shows up right after payment. No waiting around.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with care by a Class 10 student, for Class 10 students. <span>notes4u</span> · Prices kept fair, always 💙
+</footer>
+
+</body>
+</html>
